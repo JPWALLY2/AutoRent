@@ -64,10 +64,11 @@ Route::get('/teste-cookie', function () {
 });
 
 Route::get('/diagnostico-autorent', function () {
-    return 'LARAVEL AUTORENT OK 123';
-});
-
-Route::get('/diagnostico-autorent', function () {
-    return response('LARAVEL OK')
-        ->header('X-AutoRent-Teste', 'funcionando');
+    return response()->json([
+        'mensagem' => 'Laravel funcionando',
+        'session_driver' => config('session.driver'),
+        'session_cookie' => config('session.cookie'),
+        'session_secure' => config('session.secure'),
+    ])->header('X-AutoRent-Teste', 'OK')
+        ->cookie('teste_autorent', '123456', 10);
 });
