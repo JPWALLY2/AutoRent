@@ -64,11 +64,16 @@ Route::get('/teste-cookie', function () {
 });
 
 Route::get('/diagnostico-autorent', function () {
+    $arquivo = null;
+    $linha = null;
+
+    $jaEnviouHeaders = headers_sent($arquivo, $linha);
+
     return response()->json([
-        'mensagem' => 'Laravel funcionando',
+        'headers_sent' => $jaEnviouHeaders,
+        'arquivo' => $arquivo,
+        'linha' => $linha,
         'session_driver' => config('session.driver'),
-        'session_cookie' => config('session.cookie'),
-        'session_secure' => config('session.secure'),
     ])->header('X-AutoRent-Teste', 'OK')
         ->cookie('teste_autorent', '123456', 10);
 });
