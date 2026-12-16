@@ -29,15 +29,14 @@
                 <div class="mb-4">
                     <label class="mb-2 block text-sm">E-mail</label>
 
-                    <input type="email" name="email" {{-- value="{{ old('email') }}"  --}} required
-                        class="w-full rounded-lg border border-gray-300 p-3" value="admin@gmail.com">
+                    <input type="email" name="email" value="{{ old('email') }}" required
+                        class="w-full rounded-lg border border-gray-300 p-3">
                 </div>
 
                 <div class="mb-6">
                     <label class="mb-2 block text-sm">Senha</label>
 
-                    <input type="password" name="password" required class="w-full rounded-lg border border-gray-300 p-3"
-                        value="357@">
+                    <input type="password" name="password" required class="w-full rounded-lg border border-gray-300 p-3">
                 </div>
 
                 <button class="w-full rounded-lg bg-blue-600 p-3 font-semibold text-white hover:bg-blue-700">
