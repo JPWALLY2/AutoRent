@@ -66,3 +66,8 @@ Route::get('/teste-cookie', function () {
 Route::get('/diagnostico-autorent', function () {
     return 'LARAVEL AUTORENT OK 123';
 });
+
+Route::get('/diagnostico-autorent', function () {
+    return response('LARAVEL OK')
+        ->header('X-AutoRent-Teste', 'funcionando');
+});
