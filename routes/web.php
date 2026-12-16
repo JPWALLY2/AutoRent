@@ -51,12 +51,12 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/rentals/{rental}/cancel', [RentalController::class, 'cancel'])
         ->name('rentals.cancel');
+});
 
-    Route::get('/teste-cookie', function () {
-        return response()->json([
-            'cookies' => headers_list(),
-            'session_started' => app('session')->isStarted(),
-        ])->header('X-Teste-AutoRent', 'OK')
-            ->cookie('teste_autorent', '123456', 10);
-    });
+Route::get('/teste-cookie', function () {
+    return response()->json([
+        'cookies' => headers_list(),
+        'session_started' => app('session')->isStarted(),
+    ])->header('X-Teste-AutoRent', 'OK')
+        ->cookie('teste_autorent', '123456', 10);
 });
