@@ -62,3 +62,7 @@ Route::get('/teste-cookie', function () {
         10
     ));
 });
+
+Route::get('/diagnostico-autorent', function () {
+    return 'LARAVEL AUTORENT OK 123';
+});
