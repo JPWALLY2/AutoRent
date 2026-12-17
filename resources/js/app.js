@@ -1,5 +1,6 @@
 import $ from "jquery";
 import "jquery-mask-plugin";
+import "@fortawesome/fontawesome-free/css/all.min.css";
 
 window.$ = $;
 window.jQuery = $;

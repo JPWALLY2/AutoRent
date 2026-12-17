@@ -32,23 +32,33 @@
         @endif
 
         <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
-            <form action="{{ route('customers.index') }}" method="GET" class="flex flex-col sm:flex-row gap-3">
+            <form action="{{ route('customers.index') }}" method="GET" class="grid grid-cols-12 gap-4 items-end">
 
-                <input type="text" name="search" value="{{ request('search') }}"
-                    placeholder="Pesquisar por nome, CPF ou telefone..."
-                    class="flex-1 rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500">
+                <div class="col-span-12 md:col-span-10">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Pesquisar cliente
+                    </label>
 
-                <button type="submit" class="px-5 py-2.5 rounded-lg bg-gray-800 text-white hover:bg-gray-900">
-                    Pesquisar
-                </button>
+                    <input type="text" name="search" value="{{ request('search') }}"
+                        placeholder="Pesquisar por nome, CPF ou telefone..."
+                        class="w-full border rounded-lg border-gray-300 focus:border-blue-500 focus:outline focus:outline-blue-500 px-3 py-2">
+                </div>
 
-                <a href="{{ route('customers.index') }}"
-                    class="px-5 py-2.5 rounded-lg border border-gray-300 text-gray-700 text-center hover:bg-gray-50">
-                    Limpar
-                </a>
+                <div class="col-span-12 md:col-span-2">
+                    <button type="submit" class="px-5 py-2.5 rounded-lg bg-gray-800 text-white hover:bg-gray-900">
+                        Pesquisar
+                    </button>
+
+                    <a href="{{ route('customers.index') }}"
+                        class="px-5 py-2.5 rounded-lg border border-gray-300 text-gray-700 text-center hover:bg-gray-50">
+                        Limpar
+                    </a>
+                </div>
+
             </form>
         </div>
 
+        {{-- Tabela --}}
         <div class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
 
             <div class="p-5 border-b border-gray-100">

@@ -12,7 +12,7 @@
             </div>
 
             <a href="{{ route('rentals.create') }}" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg">
-                Novo aluguel
+                + Novo aluguel
             </a>
         </div>
 
@@ -22,21 +22,46 @@
             </div>
         @endif
 
-        <form method="GET" class="bg-white p-4 rounded-xl shadow-sm flex flex-col sm:flex-row gap-3">
-            <input type="text" name="search" value="{{ request('search') }}" placeholder="Cliente, veículo ou placa"
-                class="border rounded-lg px-3 py-2 flex-1">
+        {{-- Pesquisa e filtros --}}
+        <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
 
-            <select name="status" class="border rounded-lg px-3 py-2">
-                <option value="">Todos os status</option>
-                <option value="active" @selected(request('status') === 'active')>Ativo</option>
-                <option value="completed" @selected(request('status') === 'completed')>Finalizado</option>
-                <option value="cancelled" @selected(request('status') === 'cancelled')>Cancelado</option>
-            </select>
+            <form method="GET" class="grid grid-cols-12 gap-4 items-end">
 
-            <button class="bg-gray-800 text-white px-4 py-2 rounded-lg">
-                Filtrar
-            </button>
-        </form>
+                <div class="col-span-12 md:col-span-7">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Pesquisar aluguéis
+                    </label>
+                    <input type="text" name="search" value="{{ request('search') }}"
+                        placeholder="Cliente, veículo ou placa"
+                        class="w-full border rounded-lg border-gray-300 focus:border-blue-500 focus:outline focus:outline-blue-500 px-3 py-2">
+                </div>
+
+                <div class="col-span-12 md:col-span-3">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Situação
+                    </label>
+                    <select name="status"
+                        class="w-full border rounded-lg border-gray-300 focus:border-blue-500 focus:outline focus:outline-blue-500 px-3 py-2">
+                        <option value="">Todos</option>
+                        <option value="active" @selected(request('status') === 'active')>Ativo</option>
+                        <option value="completed" @selected(request('status') === 'completed')>Finalizado</option>
+                        <option value="cancelled" @selected(request('status') === 'cancelled')>Cancelado</option>
+                    </select>
+                </div>
+
+                <div class="col-span-12 md:col-span-2 flex gap-3">
+                    <button type="submit" class="px-5 py-2.5 rounded-lg bg-gray-800 text-white hover:bg-gray-900">
+                        Pesquisar
+                    </button>
+
+                    <a href="{{ route('rentals.index') }}"
+                        class="px-5 py-2.5 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50">
+                        Limpar
+                    </a>
+                </div>
+
+            </form>
+        </div>
 
         <div class="bg-white rounded-xl shadow-sm overflow-x-auto">
             <table class="w-full text-sm text-left">

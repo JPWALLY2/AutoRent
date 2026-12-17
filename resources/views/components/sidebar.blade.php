@@ -31,31 +31,41 @@
         </p>
 
         <a href="{{ route('dashboard') }}"
-            class="flex items-center gap-3 rounded-lg bg-blue-600 px-4 py-3 text-sm font-medium text-white">
-            <span>▦</span>
-            Dashboard
+            class="flex items-center gap-3 px-4 py-3 rounded-lg transition
+    {{ request()->routeIs('dashboard')
+        ? 'bg-blue-600 text-white'
+        : 'text-gray-300 hover:bg-gray-700 hover:text-white' }}">
+            <i class="fas fa-chart-line"></i>
+            <span>Dashboard</span>
         </a>
-
+        
         <p class="mb-3 mt-8 px-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
             Gerenciamento
         </p>
 
         <a href="{{ route('cars.index') }}"
-            class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 transition hover:bg-slate-800 hover:text-white">
-            <span>🚗</span>
-            Veículos
+            class="flex items-center gap-3 px-4 py-3 rounded-lg transition
+    {{ request()->routeIs('cars.*') ? 'bg-blue-600 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white' }}">
+            <i class="fas fa-car"></i>
+            <span>Veículos</span>
         </a>
 
         <a href="{{ route('customers.index') }}"
-            class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 transition hover:bg-slate-800 hover:text-white">
-            <span>👥</span>
-            Clientes
+            class="flex items-center gap-3 px-4 py-3 rounded-lg transition
+    {{ request()->routeIs('customers.*')
+        ? 'bg-blue-600 text-white'
+        : 'text-gray-300 hover:bg-gray-700 hover:text-white' }}">
+            <i class="fas fa-users"></i>
+            <span>Clientes</span>
         </a>
 
         <a href="{{ route('rentals.index') }}"
-            class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 transition hover:bg-slate-800 hover:text-white">
-            <span>📋</span>
-            Aluguéis
+            class="flex items-center gap-3 px-4 py-3 rounded-lg transition
+    {{ request()->routeIs('rentals.*')
+        ? 'bg-blue-600 text-white'
+        : 'text-gray-300 hover:bg-gray-700 hover:text-white' }}">
+            <i class="fas fa-file-contract"></i>
+            <span>Aluguéis</span>
         </a>
 
         <p class="mb-3 mt-8 px-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
@@ -64,7 +74,7 @@
 
         <a href="#"
             class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 transition hover:bg-slate-800 hover:text-white">
-            <span>📊</span>
+            <i class="fa-solid fa-chart-column"></i>
             Relatórios
             <span class="ml-auto text-xs text-slate-500">Em breve</span>
         </a>

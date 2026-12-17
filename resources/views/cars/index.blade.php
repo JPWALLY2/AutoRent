@@ -39,26 +39,24 @@
         {{-- Pesquisa e filtros --}}
         <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
 
-            <form action="{{ route('cars.index') }}" method="GET" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <form action="{{ route('cars.index') }}" method="GET" class="grid grid-cols-12 gap-4 items-end">
 
-                <div class="md:col-span-2">
+                <div class="col-span-12 md:col-span-7">
                     <label class="block text-sm font-medium text-gray-700 mb-2">
                         Pesquisar veículo
                     </label>
-
                     <input type="text" name="search" value="{{ request('search') }}"
                         placeholder="Marca, modelo ou placa..."
-                        class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500">
+                        class="w-full border rounded-lg border-gray-300 focus:border-blue-500 focus:outline focus:outline-blue-500 px-3 py-2">
                 </div>
 
-                <div>
+                <div class="col-span-12 md:col-span-3">
                     <label class="block text-sm font-medium text-gray-700 mb-2">
                         Situação
                     </label>
-
                     <select name="status"
-                        class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500">
-                        <option value="">Todas</option>
+                        class="w-full border rounded-lg border-gray-300 focus:border-blue-500 focus:outline focus:outline-blue-500 px-3 py-2">
+                        <option value="">Todos</option>
                         <option value="available" @selected(request('status') === 'available')>
                             Disponível
                         </option>
@@ -71,9 +69,9 @@
                     </select>
                 </div>
 
-                <div class="md:col-span-3 flex gap-3">
+                <div class="col-span-12 md:col-span-2 flex gap-3">
                     <button type="submit" class="px-5 py-2.5 rounded-lg bg-gray-800 text-white hover:bg-gray-900">
-                        Filtrar
+                        Pesquisar
                     </button>
 
                     <a href="{{ route('cars.index') }}"

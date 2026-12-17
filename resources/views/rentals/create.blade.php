@@ -37,7 +37,8 @@
 
             <div>
                 <label class="block text-sm font-medium mb-1">Cliente *</label>
-                <select name="customer_id" required class="w-full border rounded-lg px-3 py-2">
+                <select name="customer_id" required
+                    class="w-full border rounded-lg border-gray-300 focus:border-blue-500 focus:outline focus:outline-blue-500 px-3 py-2">
                     <option value="">Selecione um cliente</option>
 
                     @foreach ($customers as $customer)
@@ -50,7 +51,8 @@
 
             <div>
                 <label class="block text-sm font-medium mb-1">Veículo *</label>
-                <select name="car_id" id="car_id" required class="w-full border rounded-lg px-3 py-2">
+                <select name="car_id" id="car_id" required
+                    class="w-full border rounded-lg border-gray-300 focus:border-blue-500 focus:outline focus:outline-blue-500 px-3 py-2">
                     <option value="">Selecione um veículo</option>
 
                     @foreach ($cars as $car)
@@ -67,17 +69,19 @@
                 <div>
                     <label class="block text-sm font-medium mb-1">Data de retirada *</label>
                     <input type="date" name="start_date" id="start_date" min="{{ date('Y-m-d') }}"
-                        value="{{ old('start_date') }}" required class="w-full border rounded-lg px-3 py-2">
+                        value="{{ old('start_date') }}" required
+                        class="w-full border rounded-lg border-gray-300 focus:border-blue-500 focus:outline focus:outline-blue-500 px-3 py-2">
                 </div>
 
                 <div>
                     <label class="block text-sm font-medium mb-1">Data de devolução *</label>
                     <input type="date" name="end_date" id="end_date" min="{{ date('Y-m-d') }}"
-                        value="{{ old('end_date') }}" required class="w-full border rounded-lg px-3 py-2">
+                        value="{{ old('end_date') }}" required
+                        class="w-full border rounded-lg border-gray-300 focus:border-blue-500 focus:outline focus:outline-blue-500 px-3 py-2">
                 </div>
             </div>
 
-            <div class="bg-blue-50 rounded-lg p-4 space-y-2">
+            <div class="bg-blue-50 rounded-lg border-gray-300 p-4 space-y-2">
                 <div class="flex justify-between text-sm">
                     <span class="text-gray-600">Diária</span>
                     <strong id="daily_rate">R$ 0,00</strong>
@@ -96,16 +100,17 @@
 
             <div>
                 <label class="block text-sm font-medium mb-1">Observações</label>
-                <textarea name="notes" rows="3" class="w-full border rounded-lg px-3 py-2">{{ old('notes') }}</textarea>
+                <textarea name="notes" rows="3"
+                    class="w-full border rounded-lg border-gray-300 focus:border-blue-500 focus:outline focus:outline-blue-500 px-3 py-2">{{ old('notes') }}</textarea>
             </div>
 
             <div class="flex justify-end gap-3">
-                <a href="{{ route('rentals.index') }}" class="px-4 py-2 border rounded-lg">
+                <a href="{{ route('rentals.index') }}" class="px-4 py-2 border rounded-lg border-gray-300">
                     Cancelar
                 </a>
 
                 <button type="submit" @disabled($customers->isEmpty() || $cars->isEmpty())
-                    class="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white px-5 py-2 rounded-lg">
+                    class="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white px-5 py-2 rounded-lg border-gray-300">
                     Cadastrar aluguel
                 </button>
             </div>
@@ -114,14 +119,14 @@
     </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const carSelect = document.getElementById('car_id');
-            const startDate = document.getElementById('start_date');
-            const endDate = document.getElementById('end_date');
+        $(document).ready(function() {
+            const $carSelect = $('#car_id');
+            const $startDate = $('#start_date');
+            const $endDate = $('#end_date');
 
-            const dailyRateElement = document.getElementById('daily_rate');
-            const daysElement = document.getElementById('days');
-            const totalElement = document.getElementById('total');
+            const $dailyRate = $('#daily_rate');
+            const $days = $('#days');
+            const $total = $('#total');
 
             function formatMoney(value) {
                 return Number(value).toLocaleString('pt-BR', {
@@ -131,14 +136,15 @@
             }
 
             function calculate() {
-                const option = carSelect.options[carSelect.selectedIndex];
-                const rate = Number(option?.dataset.rate || 0);
+                const rate = Number(
+                    $carSelect.find(':selected').data('rate') || 0
+                );
 
                 let days = 0;
 
-                if (startDate.value && endDate.value) {
-                    const start = new Date(startDate.value + 'T00:00:00');
-                    const end = new Date(endDate.value + 'T00:00:00');
+                if ($startDate.val() && $endDate.val()) {
+                    const start = new Date($startDate.val() + 'T00:00:00');
+                    const end = new Date($endDate.val() + 'T00:00:00');
 
                     const difference = end - start;
 
@@ -147,24 +153,28 @@
                     }
                 }
 
-                dailyRateElement.textContent = formatMoney(rate);
-                daysElement.textContent = days;
-                totalElement.textContent = formatMoney(rate * days);
+                $dailyRate.text(formatMoney(rate));
+                $days.text(days);
+                $total.text(formatMoney(rate * days));
             }
 
             function updateEndDateMin() {
-                endDate.min = startDate.value || '{{ date('Y-m-d') }}';
+                $endDate.attr('min', $startDate.val() || '{{ date('Y-m-d') }}');
 
-                if (endDate.value && startDate.value && endDate.value < startDate.value) {
-                    endDate.value = startDate.value;
+                if (
+                    $endDate.val() &&
+                    $startDate.val() &&
+                    $endDate.val() < $startDate.val()
+                ) {
+                    $endDate.val($startDate.val());
                 }
 
                 calculate();
             }
 
-            carSelect.addEventListener('change', calculate);
-            startDate.addEventListener('change', updateEndDateMin);
-            endDate.addEventListener('change', calculate);
+            $carSelect.on('change', calculate);
+            $startDate.on('change', updateEndDateMin);
+            $endDate.on('change', calculate);
 
             calculate();
         });

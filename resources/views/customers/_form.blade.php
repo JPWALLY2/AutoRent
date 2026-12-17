@@ -18,7 +18,8 @@
                 </label>
 
                 <input type="text" name="name" value="{{ old('name', $customer->name ?? '') }}"
-                    class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500" required>
+                    class="w-full border rounded-lg border-gray-300 focus:border-blue-500 focus:outline focus:outline-blue-500 px-3 py-2"
+                    required>
 
                 @error('name')
                     <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
@@ -32,7 +33,8 @@
 
                 <input type="text" name="cpf" id="cpf" value="{{ old('cpf', $customer->cpf ?? '') }}"
                     maxlength="14" placeholder="000.000.000-00"
-                    class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500" required>
+                    class="w-full border rounded-lg border-gray-300 focus:border-blue-500 focus:outline focus:outline-blue-500 px-3 py-2"
+                    required>
 
                 @error('cpf')
                     <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
@@ -46,7 +48,8 @@
 
                 <input type="text" name="phone" id="phone" value="{{ old('phone', $customer->phone ?? '') }}"
                     placeholder="(00) 00000-0000"
-                    class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500" required>
+                    class="w-full border rounded-lg border-gray-300 focus:border-blue-500 focus:outline focus:outline-blue-500 px-3 py-2"
+                    required>
 
                 @error('phone')
                     <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
@@ -59,7 +62,7 @@
                 </label>
 
                 <input type="email" name="email" value="{{ old('email', $customer->email ?? '') }}"
-                    class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500">
+                    class="w-full border rounded-lg border-gray-300 focus:border-blue-500 focus:outline focus:outline-blue-500 px-3 py-2">
 
                 @error('email')
                     <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
@@ -73,7 +76,7 @@
 
                 <input type="text" name="driver_license"
                     value="{{ old('driver_license', $customer->driver_license ?? '') }}"
-                    class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500">
+                    class="w-full border rounded-lg border-gray-300 focus:border-blue-500 focus:outline focus:outline-blue-500 px-3 py-2">
 
                 @error('driver_license')
                     <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
@@ -97,7 +100,7 @@
                 <div class="relative">
                     <input type="text" name="zip_code" id="zip_code"
                         value="{{ old('zip_code', $customer->zip_code ?? '') }}" placeholder="00000-000"
-                        class="...">
+                        class="w-full border rounded-lg border-gray-300 focus:border-blue-500 focus:outline focus:outline-blue-500 px-3 py-2">
 
                     <span id="cep-loading" class="hidden absolute right-3 top-1/2 -translate-y-1/2">
                         <span
@@ -118,7 +121,7 @@
 
                 <input type="text" name="state" id="state" maxlength="2"
                     value="{{ old('state', $customer->state ?? '') }}" placeholder="RS"
-                    class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 uppercase">
+                    class="w-full border rounded-lg border-gray-300 focus:border-blue-500 focus:outline focus:outline-blue-500 px-3 py-2">
 
                 @error('state')
                     <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
@@ -132,7 +135,8 @@
 
                 <input type="text" name="address" id="address"
                     value="{{ old('address', $customer->address ?? '') }}"
-                    class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500" required>
+                    class="w-full border rounded-lg border-gray-300 focus:border-blue-500 focus:outline focus:outline-blue-500 px-3 py-2"
+                    required>
 
                 @error('address')
                     <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
@@ -145,7 +149,8 @@
                 </label>
 
                 <input type="text" name="number" value="{{ old('number', $customer->number ?? '') }}"
-                    class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500" required>
+                    class="w-full border rounded-lg border-gray-300 focus:border-blue-500 focus:outline focus:outline-blue-500 px-3 py-2"
+                    required>
 
                 @error('number')
                     <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
@@ -158,7 +163,7 @@
                 </label>
 
                 <input type="text" name="complement" value="{{ old('complement', $customer->complement ?? '') }}"
-                    class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500">
+                    class="w-full border rounded-lg border-gray-300 focus:border-blue-500 focus:outline focus:outline-blue-500 px-3 py-2">
 
                 @error('complement')
                     <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
@@ -172,7 +177,8 @@
 
                 <input type="text" name="neighborhood" id="neighborhood"
                     value="{{ old('neighborhood', $customer->neighborhood ?? '') }}"
-                    class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500" required>
+                    class="w-full border rounded-lg border-gray-300 focus:border-blue-500 focus:outline focus:outline-blue-500 px-3 py-2"
+                    required>
 
                 @error('neighborhood')
                     <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
@@ -185,7 +191,8 @@
                 </label>
 
                 <input type="text" name="city" id="city" value="{{ old('city', $customer->city ?? '') }}"
-                    class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500" required>
+                    class="w-full border rounded-lg border-gray-300 focus:border-blue-500 focus:outline focus:outline-blue-500 px-3 py-2"
+                    required>
 
                 @error('city')
                     <p class="text-sm text-red-600 mt-1">{{ $message }}</p>

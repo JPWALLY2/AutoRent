@@ -26,7 +26,7 @@
         </div>
 
         <div class="flex h-12 w-12 items-center justify-center rounded-xl {{ $style }}">
-            <span class="text-2xl">{{ $icon }}</span>
+            <i class="text-2x1 {{ $icon }}"></i>
         </div>
 
     </div>

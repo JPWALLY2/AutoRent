@@ -28,17 +28,17 @@
     {{-- Indicadores --}}
     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
 
-        <x-stat-card title="Total de veículos" :value="$totalCars" description="Veículos cadastrados no sistema" icon="🚗"
-            color="blue" />
+        <x-stat-card title="Total de veículos" :value="$totalCars" description="Veículos cadastrados no sistema"
+            icon="fa-solid fa-car-side" color="blue" />
 
-        <x-stat-card title="Disponíveis" :value="$availableCars" description="Veículos disponíveis para aluguel" icon="✓"
-            color="green" />
+        <x-stat-card title="Disponíveis" :value="$availableCars" description="Veículos disponíveis para aluguel"
+            icon="fa-solid fa-circle-check" color="green" />
 
-        <x-stat-card title="Alugados" :value="$rentedCars" description="Veículos atualmente alugados" icon="🔑"
-            color="orange" />
+        <x-stat-card title="Alugados" :value="$rentedCars" description="Veículos atualmente alugados"
+            icon="fa-solid fa-file-contract" color="orange" />
 
         <x-stat-card title="Em manutenção" :value="$maintenanceCars" description="Veículos indisponíveis para locação"
-            icon="🔧" color="red" />
+            icon="fa-solid fa-screwdriver-wrench" color="red" />
 
     </div>
 
@@ -46,10 +46,10 @@
     <div class="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
 
         <x-stat-card title="Clientes cadastrados" :value="$totalCustomers" description="Total de clientes registrados"
-            icon="👥" color="blue" />
+            icon="fa-solid fa-user" color="blue" />
 
-        <x-stat-card title="Aluguéis ativos" :value="$activeRentals" description="Locações em andamento" icon="📋"
-            color="orange" />
+        <x-stat-card title="Aluguéis ativos" :value="$activeRentals" description="Locações em andamento"
+            icon="fa-solid fa-file-circle-check" color="orange" />
 
     </div>
 

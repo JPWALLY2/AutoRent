@@ -9,7 +9,8 @@
             Marca *
         </label>
         <input type="text" name="brand" value="{{ old('brand', $car->brand ?? '') }}" placeholder="Ex: Toyota"
-            class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500" required>
+            class="w-full border rounded-lg border-gray-300 focus:border-blue-500 focus:outline focus:outline-blue-500 px-3 py-2"
+            required>
         @error('brand')
             <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
         @enderror
@@ -20,7 +21,8 @@
             Modelo *
         </label>
         <input type="text" name="model" value="{{ old('model', $car->model ?? '') }}" placeholder="Ex: Corolla"
-            class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500" required>
+            class="w-full border rounded-lg border-gray-300 focus:border-blue-500 focus:outline focus:outline-blue-500 px-3 py-2"
+            required>
         @error('model')
             <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
         @enderror
@@ -31,7 +33,8 @@
             Ano *
         </label>
         <input type="number" name="year" value="{{ old('year', $car->year ?? '') }}"
-            class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500" required>
+            class="w-full border rounded-lg border-gray-300 focus:border-blue-500 focus:outline focus:outline-blue-500 px-3 py-2"
+            required>
         @error('year')
             <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
         @enderror
@@ -42,7 +45,8 @@
             Placa *
         </label>
         <input type="text" name="plate" value="{{ old('plate', $car->plate ?? '') }}" placeholder="ABC1D23"
-            maxlength="10" class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 uppercase"
+            maxlength="10"
+            class="w-full border rounded-lg border-gray-300 focus:border-blue-500 focus:outline focus:outline-blue-500 px-3 py-2 uppercase"
             required>
         @error('plate')
             <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
@@ -54,7 +58,7 @@
             Cor
         </label>
         <input type="text" name="color" value="{{ old('color', $car->color ?? '') }}" placeholder="Ex: Preto"
-            class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500">
+            class="w-full border rounded-lg border-gray-300 focus:border-blue-500 focus:outline focus:outline-blue-500 px-3 py-2">
         @error('color')
             <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
         @enderror
@@ -65,7 +69,8 @@
             Quilometragem *
         </label>
         <input type="number" name="mileage" value="{{ old('mileage', $car->mileage ?? 0) }}" min="0"
-            class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500" required>
+            class="w-full border rounded-lg border-gray-300 focus:border-blue-500 focus:outline focus:outline-blue-500 px-3 py-2"
+            required>
         @error('mileage')
             <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
         @enderror
@@ -76,7 +81,9 @@
             Valor da diária (R$) *
         </label>
         <input type="number" name="daily_rate" value="{{ old('daily_rate', $car->daily_rate ?? '') }}" step="0.01"
-            min="0.01" class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500" required>
+            min="0.01"
+            class="w-full border rounded-lg border-gray-300 focus:border-blue-500 focus:outline focus:outline-blue-500 px-3 py-2"
+            required>
         @error('daily_rate')
             <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
         @enderror
@@ -93,7 +100,8 @@
                 Este veículo está alugado. A situação será mantida automaticamente.
             </div>
         @else
-            <select name="status" class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500"
+            <select name="status"
+                class="w-full border rounded-lg border-gray-300 focus:border-blue-500 focus:outline focus:outline-blue-500 px-3 py-2"
                 required>
                 <option value="available" @selected(old('status', $car->status ?? 'available') === 'available')>
                     Disponível
@@ -137,7 +145,7 @@
         </label>
 
         <textarea name="description" rows="4" placeholder="Informações adicionais sobre o veículo..."
-            class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500">{{ old('description', $car->description ?? '') }}</textarea>
+            class="w-full border rounded-lg border-gray-300 focus:border-blue-500 focus:outline focus:outline-blue-500 px-3 py-2">{{ old('description', $car->description ?? '') }}</textarea>
 
         @error('description')
             <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
