@@ -8,7 +8,7 @@
         </button>
 
         <div>
-            <h2 class="text-lg font-semibold text-slate-800">
+            <h2 class="text-lg font-bold text-slate-800">
                 @yield('header', 'Dashboard')
             </h2>
 
@@ -38,9 +38,9 @@
         <form action="{{ route('logout') }}" method="POST">
             @csrf
 
-            <button type="submit"
-                class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-red-600 transition hover:bg-red-50">
-                Sair
+            <button type="submit" title="Sair"
+                class="rounded-lg px-3 py-2 text-sm transition text-red-700 bg-red-100 cursor-pointer">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
             </button>
         </form>
 

@@ -15,13 +15,13 @@
 
             <div class="flex gap-3">
                 <a href="{{ route('customers.index') }}"
-                    class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50">
-                    Voltar
+                    class="px-4 py-2 rounded-lg border border-gray-300 text-white bg-red-400 hover:bg-red-700" title="Voltar">
+                    <i class="fa-solid fa-arrow-left text-base"></i>
                 </a>
 
                 <a href="{{ route('customers.edit', $customer) }}"
-                    class="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700">
-                    Editar
+                    class="px-4 py-2 rounded-lg bg-blue-400 text-white hover:bg-blue-700" title="Editar">
+                    <i class="fa-solid fa-pen text-base"></i>
                 </a>
             </div>
         </div>
@@ -31,30 +31,33 @@
             <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
                 <h3 class="font-semibold text-gray-800 mb-5">Dados pessoais</h3>
 
-                <div class="space-y-4 text-sm">
+                <div class="grid md:grid-cols-2 grid-cols-1 gap-5 text-sm">
                     <div>
-                        <p class="text-gray-500">Nome completo</p>
-                        <p class="font-medium text-gray-800">{{ $customer->name }}</p>
+                        <p class="text-gray-500 pb-1">Nome completo</p>
+                        <p class="font-medium text-gray-800 bg-blue-50 rounded-md py-1 px-2">{{ $customer->name }}
+                        </p>
                     </div>
 
                     <div>
-                        <p class="text-gray-500">CPF</p>
-                        <p class="font-medium text-gray-800">{{ $customer->cpf }}</p>
+                        <p class="text-gray-500 pb-1">CPF</p>
+                        <p class="font-medium text-gray-800 bg-blue-50 rounded-md py-1 px-2">{{ $customer->cpf }}</p>
                     </div>
 
                     <div>
-                        <p class="text-gray-500">Telefone</p>
-                        <p class="font-medium text-gray-800">{{ $customer->phone }}</p>
+                        <p class="text-gray-500 pb-1">Telefone</p>
+                        <p class="font-medium text-gray-800 bg-blue-50 rounded-md py-1 px-2">{{ $customer->phone }}</p>
                     </div>
 
                     <div>
-                        <p class="text-gray-500">E-mail</p>
-                        <p class="font-medium text-gray-800">{{ $customer->email ?? 'Não informado' }}</p>
+                        <p class="text-gray-500 pb-1">E-mail</p>
+                        <p class="font-medium text-gray-800 bg-blue-50 rounded-md py-1 px-2">
+                            {{ $customer->email ?? 'Não informado' }}</p>
                     </div>
 
                     <div>
-                        <p class="text-gray-500">CNH</p>
-                        <p class="font-medium text-gray-800">{{ $customer->driver_license ?? 'Não informada' }}</p>
+                        <p class="text-gray-500 pb-1">CNH</p>
+                        <p class="font-medium text-gray-800 bg-blue-50 rounded-md py-1 px-2">
+                            {{ $customer->driver_license ?? 'Não informada' }}</p>
                     </div>
                 </div>
             </div>
@@ -62,32 +65,37 @@
             <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
                 <h3 class="font-semibold text-gray-800 mb-5">Endereço</h3>
 
-                <div class="space-y-4 text-sm">
+                <div class="grid md:grid-cols-2 grid-cols-1 gap-5 text-sm">
                     <div>
-                        <p class="text-gray-500">Logradouro</p>
-                        <p class="font-medium text-gray-800">
+                        <p class="text-gray-500 pb-1">Logradouro</p>
+                        <p class="font-medium text-gray-800 bg-blue-50 rounded-md py-1 px-2">
                             {{ $customer->address }}, {{ $customer->number }}
                         </p>
                     </div>
 
                     <div>
-                        <p class="text-gray-500">Complemento</p>
-                        <p class="font-medium text-gray-800">{{ $customer->complement ?? 'Não informado' }}</p>
+                        <p class="text-gray-500 pb-1">Complemento</p>
+                        <p class="font-medium text-gray-800 bg-blue-50 rounded-md py-1 px-2">
+                            {{ $customer->complement ?? 'Não informado' }}</p>
                     </div>
 
                     <div>
-                        <p class="text-gray-500">Bairro</p>
-                        <p class="font-medium text-gray-800">{{ $customer->neighborhood }}</p>
+                        <p class="text-gray-500 pb-1">Bairro</p>
+                        <p class="font-medium text-gray-800 bg-blue-50 rounded-md py-1 px-2">
+                            {{ $customer->neighborhood ?? 'Não informado' }}
+                        </p>
                     </div>
 
                     <div>
-                        <p class="text-gray-500">Cidade / Estado</p>
-                        <p class="font-medium text-gray-800">{{ $customer->city }}/{{ $customer->state }}</p>
+                        <p class="text-gray-500 pb-1">Cidade / Estado</p>
+                        <p class="font-medium text-gray-800 bg-blue-50 rounded-md py-1 px-2">
+                            {{ $customer->city }}/{{ $customer->state }}</p>
                     </div>
 
                     <div>
-                        <p class="text-gray-500">CEP</p>
-                        <p class="font-medium text-gray-800">{{ $customer->zip_code ?? 'Não informado' }}</p>
+                        <p class="text-gray-500 pb-1">CEP</p>
+                        <p class="font-medium text-gray-800 bg-blue-50 rounded-md py-1 px-2">
+                            {{ $customer->zip_code ?? 'Não informado' }}</p>
                     </div>
                 </div>
             </div>
@@ -97,14 +105,14 @@
         <div class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
             <div class="p-5 border-b border-gray-100">
                 <h3 class="font-semibold text-gray-800">Histórico de aluguéis</h3>
-                <p class="text-sm text-gray-500 mt-1">
+                <p class="text-sm text-gray-500">
                     {{ $customer->rentals->count() }} aluguel(is) registrado(s).
                 </p>
             </div>
 
             <div class="overflow-x-auto">
                 <table class="w-full text-sm text-left">
-                    <thead class="bg-gray-50 text-gray-600">
+                    <thead class="bg-blue-50 text-xs uppercase text-slate-800">
                         <tr>
                             <th class="px-5 py-4">Veículo</th>
                             <th class="px-5 py-4">Retirada</th>

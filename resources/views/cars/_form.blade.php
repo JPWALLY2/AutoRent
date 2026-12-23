@@ -156,11 +156,15 @@
 
 <div class="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
     <a href="{{ route('cars.index') }}"
-        class="px-5 py-2.5 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50">
-        Cancelar
+        class="px-5 py-2.5 rounded-lg border border-gray-300 text-white bg-red-400 hover:bg-red-700">
+        <i class="fa-solid fa-x"></i> Cancelar
     </a>
 
-    <button type="submit" class="px-5 py-2.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700">
-        {{ $isEditing ? 'Salvar alterações' : 'Cadastrar veículo' }}
+    <button type="submit" class="px-5 py-2.5 rounded-lg bg-blue-400 text-white hover:bg-blue-700 cursor-pointer">
+        @if ($isEditing)
+            <i class="fa-solid fa-floppy-disk"></i> Salvar alterações
+        @else
+            <i class="fa-solid fa-plus"></i> Cadastrar veículo
+        @endif
     </button>
 </div>

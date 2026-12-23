@@ -11,7 +11,7 @@
     $style = $colors[$color] ?? $colors['blue'];
 @endphp
 
-<div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md">
+<div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm ">
 
     <div class="flex items-center justify-between">
 

@@ -111,3 +111,16 @@ import("jquery-mask-plugin").then(() => {
         });
     });
 });
+
+const togglePassword = $("#togglePassword");
+const password = $("#password");
+const eyeIcon = $("#eyeIcon");
+
+togglePassword.on("click", function () {
+    const isPassword = password.attr("type") === "password";
+
+    password.attr("type", isPassword ? "text" : "password");
+
+    eyeIcon.toggleClass("fa-eye");
+    eyeIcon.toggleClass("fa-eye-slash");
+});

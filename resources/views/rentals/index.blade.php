@@ -11,8 +11,10 @@
                 <p class="text-sm text-gray-500">Consulte e gerencie os aluguéis.</p>
             </div>
 
-            <a href="{{ route('rentals.create') }}" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg">
-                + Novo aluguel
+            <a href="{{ route('rentals.create') }}"
+                class="inline-flex items-center justify-center px-5 py-3 rounded-lg bg-blue-400 text-white hover:bg-blue-700"
+                title="Novo Aluguel">
+                <i class="fa-solid fa-file-circle-plus"></i>
             </a>
         </div>
 
@@ -50,13 +52,16 @@
                 </div>
 
                 <div class="col-span-12 md:col-span-2 flex gap-3">
-                    <button type="submit" class="px-5 py-2.5 rounded-lg bg-gray-800 text-white hover:bg-gray-900">
-                        Pesquisar
+                    <button type="submit"
+                        class="px-5 py-2.5 rounded-lg bg-gray-400 text-white hover:bg-gray-700 cursor-pointer"
+                        title="Pesquisar">
+                        <i class="fa-solid fa-magnifying-glass"></i>
                     </button>
 
                     <a href="{{ route('rentals.index') }}"
-                        class="px-5 py-2.5 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50">
-                        Limpar
+                        class="px-5 py-2.5 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50 {{ request()->query() ? '' : 'hidden' }}"
+                        title="Limpar">
+                        <i class="fa-solid fa-eraser"></i>
                     </a>
                 </div>
 
@@ -65,7 +70,7 @@
 
         <div class="bg-white rounded-xl shadow-sm overflow-x-auto">
             <table class="w-full text-sm text-left">
-                <thead class="bg-gray-50 text-gray-600">
+                <thead class="bg-blue-50 text-xs uppercase text-slate-800">
                     <tr>
                         <th class="p-4">Cliente</th>
                         <th class="p-4">Veículo</th>
@@ -105,8 +110,9 @@
                             </td>
 
                             <td class="p-4">
-                                <a href="{{ route('rentals.show', $rental) }}" class="text-blue-600 hover:underline">
-                                    Detalhes
+                                <a href="{{ route('rentals.show', $rental) }}" class="text-gray-400 hover:text-gray-700"
+                                    title="Ver detalhes">
+                                    <i class="fa-solid fa-eye text-base"></i>
                                 </a>
                             </td>
                         </tr>

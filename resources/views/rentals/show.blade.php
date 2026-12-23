@@ -31,11 +31,28 @@
             <div class="bg-white p-6 rounded-xl shadow-sm space-y-3">
                 <h3 class="font-semibold text-gray-800">Cliente</h3>
 
-                <p>{{ $rental->customer->name }}</p>
-                <p class="text-sm text-gray-500">CPF: {{ $rental->customer->cpf }}</p>
-                <p class="text-sm text-gray-500">Telefone: {{ $rental->customer->phone }}</p>
+                <div class="grid grid-cols-1 md:grid-cols-1 py-1 px-2 gap-2 text-sm">
+                    <div>
+                        <p class="text-gray-500 pb-1">
+                        </p>
+                        <p class="font-medium text-gray-800 bg-blue-50 rounded-md py-1 px-2">
+                            {{ $rental->customer->name }}</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-500 pb-1"> CPF </p>
+                        <p class="font-medium text-gray-800 bg-blue-50 rounded-md py-1 px-2">
+                            {{ $rental->customer->cpf }}</p>
 
-                <a href="{{ route('customers.show', $rental->customer) }}" class="text-blue-600 text-sm hover:underline">
+                    </div>
+                    <div>
+                        <p class="text-gray-500 pb-1"> Telefone </p>
+                        <p class="font-medium text-gray-800 bg-blue-50 rounded-md py-1 px-2">
+                            {{ $rental->customer->phone }} </p>
+
+                    </div>
+                </div>
+
+                <a href="{{ route('customers.show', $rental->customer) }}" class="text-blue-800 text-sm hover:underline">
                     Ver cliente
                 </a>
             </div>
@@ -43,11 +60,27 @@
             <div class="bg-white p-6 rounded-xl shadow-sm space-y-3">
                 <h3 class="font-semibold text-gray-800">Veículo</h3>
 
-                <p>{{ $rental->car->brand }} {{ $rental->car->model }}</p>
-                <p class="text-sm text-gray-500">Placa: {{ $rental->car->plate }}</p>
-                <p class="text-sm text-gray-500">Diária:
-                    R$ {{ number_format($rental->daily_rate, 2, ',', '.') }}
-                </p>
+                <div class="grid grid-cols-1 md:grid-cols-1 py-1 px-2 gap-2 text-sm">
+                    <div>
+                        <p class="text-grey-500 pb-1">
+                        </p>
+                        <p class="font-medium text-gray-800 bg-blue-50 rounded-md py-1 px-2">
+                            {{ $rental->car->brand }} {{ $rental->car->model }}</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-500 pb-1">Placa </p>
+                        <p class="font-medium text-gray-800 bg-blue-50 rounded-md py-1 px-2">
+                            {{ $rental->car->plate }}</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-500 pb-1">Diária R$</p>
+                        <p class="font-medium text-gray-800 bg-blue-50 rounded-md py-1 px-2">
+                            {{ number_format($rental->daily_rate, 2, ',', '.') }}
+                        </p>
+                    </div>
+
+                </div>
+
             </div>
 
         </div>
@@ -58,24 +91,27 @@
             <div class="grid grid-cols-2 gap-4">
                 <div>
                     <p class="text-sm text-gray-500">Retirada</p>
-                    <p class="font-medium">{{ $rental->start_date->format('d/m/Y') }}</p>
+                    <p class="font-medium text-gray-800 bg-blue-50 rounded-md py-1 px-2">
+                        {{ $rental->start_date->format('d/m/Y') }}</p>
                 </div>
 
                 <div>
                     <p class="text-sm text-gray-500">Devolução prevista</p>
-                    <p class="font-medium">{{ $rental->end_date->format('d/m/Y') }}</p>
+                    <p class="font-medium text-gray-800 bg-blue-50 rounded-md py-1 px-2">
+                        {{ $rental->end_date->format('d/m/Y') }}</p>
                 </div>
 
                 <div>
                     <p class="text-sm text-gray-500">Devolução realizada</p>
-                    <p class="font-medium">
+                    <p class="font-medium text-gray-800 bg-blue-50 rounded-md py-1 px-2">
                         {{ $rental->returned_at?->format('d/m/Y H:i') ?? 'Não realizada' }}
                     </p>
                 </div>
 
                 <div>
                     <p class="text-sm text-gray-500">Responsável</p>
-                    <p class="font-medium">{{ $rental->user?->name ?? 'Não informado' }}</p>
+                    <p class="font-medium text-gray-800 bg-blue-50 rounded-md py-1 px-2">
+                        {{ $rental->user?->name ?? 'Não informado' }}</p>
                 </div>
             </div>
 
@@ -89,7 +125,7 @@
             @if ($rental->notes)
                 <div class="border-t pt-4">
                     <p class="text-sm text-gray-500">Observações</p>
-                    <p>{{ $rental->notes }}</p>
+                    <p class="font-medium text-gray-800 bg-blue-50 rounded-md py-1 px-2">{{ $rental->notes }}</p>
                 </div>
             @endif
         </div>
@@ -107,12 +143,13 @@
                         </label>
 
                         <input type="number" name="return_mileage" min="{{ $rental->car->mileage }}"
-                            class="w-full border rounded-lg px-3 py-2" placeholder="Ex.: 45000">
+                            class="w-full border rounded-lg border-gray-300 focus:border-blue-500 focus:outline focus:outline-blue-500 px-3 py-2"
+                            placeholder="Ex.: 45000">
                     </div>
 
                     <button type="submit" onclick="return confirm('Confirmar a devolução deste veículo?')"
-                        class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg">
-                        Registrar devolução
+                        class="bg-green-400 hover:bg-green-700 text-white px-4 py-2 rounded-lg cursor-pointer left-0">
+                        <i class="fa-solid fa-flag-checkered"></i> Registrar devolução
                     </button>
                 </form>
 
@@ -121,8 +158,8 @@
                         @csrf
 
                         <button type="submit" onclick="return confirm('Tem certeza que deseja cancelar este aluguel?')"
-                            class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg">
-                            Cancelar aluguel
+                            class="px-5 py-2.5 rounded-lg border border-gray-300 text-white bg-red-400 hover:bg-red-700">
+                            <i class="fa-solid fa-x"></i> Cancelar aluguel
                         </button>
                     </form>
                 </div>

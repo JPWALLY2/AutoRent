@@ -105,13 +105,14 @@
             </div>
 
             <div class="flex justify-end gap-3">
-                <a href="{{ route('rentals.index') }}" class="px-4 py-2 border rounded-lg border-gray-300">
-                    Cancelar
+                <a href="{{ route('rentals.index') }}"
+                    class="px-5 py-2.5 rounded-lg border border-gray-300 text-white bg-red-400 hover:bg-red-700">
+                    <i class="fa-solid fa-x"></i> Cancelar
                 </a>
 
                 <button type="submit" @disabled($customers->isEmpty() || $cars->isEmpty())
-                    class="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white px-5 py-2 rounded-lg border-gray-300">
-                    Cadastrar aluguel
+                    class="px-5 py-2.5 rounded-lg bg-blue-400 text-white hover:bg-blue-700 cursor-pointer">
+                    <i class="fa-solid fa-plus"></i> Cadastrar aluguel
                 </button>
             </div>
         </form>

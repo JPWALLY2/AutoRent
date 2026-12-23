@@ -14,8 +14,9 @@
             </div>
 
             <a href="{{ route('customers.create') }}"
-                class="px-5 py-3 rounded-lg bg-blue-600 text-white hover:bg-blue-700 text-center">
-                + Cadastrar cliente
+                class="inline-flex items-center justify-center px-5 py-3 rounded-lg bg-blue-400 text-white hover:bg-blue-700"
+                title="Cadastrar Clientes">
+                <i class="fa-solid fa-plus"></i>
             </a>
         </div>
 
@@ -45,13 +46,16 @@
                 </div>
 
                 <div class="col-span-12 md:col-span-2">
-                    <button type="submit" class="px-5 py-2.5 rounded-lg bg-gray-800 text-white hover:bg-gray-900">
-                        Pesquisar
+                    <button type="submit"
+                        class="px-5 py-2.5 rounded-lg bg-gray-400 text-white hover:bg-gray-700 cursor-pointer"
+                        title="Pesquisar">
+                        <i class="fa-solid fa-magnifying-glass"></i>
                     </button>
 
-                    <a href="{{ route('customers.index') }}"
-                        class="px-5 py-2.5 rounded-lg border border-gray-300 text-gray-700 text-center hover:bg-gray-50">
-                        Limpar
+                    <a href="{{ route('customers.index') }}" id="clearFields"
+                        class="px-5 py-2.5 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50 {{ request()->query() ? '' : 'hidden' }}"
+                        title="Limpar">
+                        <i class="fa-solid fa-eraser"></i>
                     </a>
                 </div>
 
@@ -71,7 +75,7 @@
             <div class="overflow-x-auto">
                 <table class="w-full text-sm text-left">
 
-                    <thead class="bg-gray-50 text-gray-600">
+                    <thead class="bg-blue-50 text-xs uppercase text-slate-800">
                         <tr>
                             <th class="px-5 py-4">Nome</th>
                             <th class="px-5 py-4">CPF</th>
@@ -115,13 +119,13 @@
                                     <div class="flex justify-end items-center gap-3">
 
                                         <a href="{{ route('customers.show', $customer) }}"
-                                            class="text-gray-700 hover:text-gray-900 font-medium">
-                                            Ver
+                                            class="text-gray-400 hover:text-gray-700">
+                                            <i class="fa-solid fa-eye text-base"></i>
                                         </a>
 
                                         <a href="{{ route('customers.edit', $customer) }}"
-                                            class="text-blue-600 hover:text-blue-800 font-medium">
-                                            Editar
+                                            class="text-blue-400 hover:text-blue-700" title="Editar">
+                                            <i class="fa-solid fa-pen text-base"></i>
                                         </a>
 
                                         <form action="{{ route('customers.destroy', $customer) }}" method="POST"
@@ -129,8 +133,9 @@
                                             @csrf
                                             @method('DELETE')
 
-                                            <button type="submit" class="text-red-600 hover:text-red-800 font-medium">
-                                                Excluir
+                                            <button type="submit" class="text-red-400 hover:text-red-700 cursor-pointer"
+                                                title="Excluir">
+                                                <i class="fa-solid fa-trash-can text-base"></i>
                                             </button>
                                         </form>
 

@@ -78,7 +78,7 @@
 
             <table class="w-full text-left text-sm">
 
-                <thead class="bg-slate-50 text-xs uppercase text-slate-500">
+                <thead class="bg-blue-50 text-xs uppercase text-slate-800">
 
                     <tr>
                         <th class="px-5 py-4">Cliente</th>

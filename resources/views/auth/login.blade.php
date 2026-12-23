@@ -30,14 +30,25 @@
                     <label class="mb-2 block text-sm">E-mail</label>
 
                     <input type="email" name="email" value="{{ old('email') }}" required
-                        class="w-full rounded-lg border border-gray-300 p-3">
+                        class="w-full border rounded-lg border-gray-300 focus:border-blue-500 focus:outline focus:outline-blue-500 px-3 py-2">
                 </div>
+
 
                 <div class="mb-6">
                     <label class="mb-2 block text-sm">Senha</label>
 
-                    <input type="password" name="password" required class="w-full rounded-lg border border-gray-300 p-3">
+                    <div class="relative">
+                        <input type="password" name="password" id="password" required
+                            class="w-full border rounded-lg border-gray-300 focus:border-blue-500 focus:outline focus:outline-blue-500 px-3 py-2 pr-10">
+
+                        <button type="button" id="togglePassword"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 text-blue-600 hover:text-blue-800 cursor-pointer">
+
+                            <i id="eyeIcon" class="fa-solid fa-eye-slash"></i>
+                        </button>
+                    </div>
                 </div>
+
 
                 <button class="w-full rounded-lg bg-blue-600 p-3 font-semibold text-white hover:bg-blue-700">
                     Entrar
