@@ -83,7 +83,7 @@
 
                 <tbody class="divide-y">
                     @forelse($rentals as $rental)
-                        <tr>
+                        <tr class="border-none">
                             <td class="p-4 font-medium">
                                 {{ $rental->customer->name }}
                             </td>
