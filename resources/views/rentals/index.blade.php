@@ -70,6 +70,7 @@
 
         <div class="bg-white rounded-xl shadow-sm overflow-x-auto">
             <table class="w-full text-sm text-left">
+
                 <thead class="bg-blue-50 text-xs uppercase text-slate-800">
                     <tr>
                         <th class="p-4">Cliente</th>
@@ -81,9 +82,9 @@
                     </tr>
                 </thead>
 
-                <tbody class="divide-y">
+                <tbody class="divide-y divide-gray-100">
                     @forelse($rentals as $rental)
-                        <tr class="border-none">
+                        <tr class="hover:bg-gray-50">
                             <td class="p-4 font-medium">
                                 {{ $rental->customer->name }}
                             </td>
